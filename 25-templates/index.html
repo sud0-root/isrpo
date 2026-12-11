@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шаблоны элементов (товары) — Практическая работа №25</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Каталог товаров</div>
+      <nav class="site-nav">
+        <a href="#method-1">String templates</a>
+        <a href="#method-2">Template</a>
+        <a href="#method-3">DocumentFragment</a>
+        <a href="#method-4">Клонирование</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card">
+      <h1>Шаблоны DOM-элементов</h1>
+
+      <div class="filter-bar">
+        <span class="filter-label">Категория:</span>
+        <button type="button" class="btn btn-small filter-btn active" data-category="Все">Все</button>
+        <button type="button" class="btn btn-secondary btn-small filter-btn" data-category="Книги">Книги</button>
+        <button type="button" class="btn btn-secondary btn-small filter-btn" data-category="Электроника">Электроника</button>
+        <button type="button" class="btn btn-secondary btn-small filter-btn" data-category="Дом">Дом</button>
+      </div>
+
+      <form id="add-product-form" class="add-form" novalidate>
+        <h2>Добавить товар</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="prod-title">Название</label>
+            <input id="prod-title" type="text" class="input" placeholder="Настольная лампа">
+          </div>
+          <div class="field">
+            <label for="prod-price">Цена (руб.)</label>
+            <input id="prod-price" type="number" class="input" min="1" placeholder="1500">
+          </div>
+          <div class="field">
+            <label for="prod-category">Категория</label>
+            <select id="prod-category" class="input">
+              <option value="Книги">Книги</option>
+              <option value="Электроника">Электроника</option>
+              <option value="Дом">Дом</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="prod-desc">Описание</label>
+            <input id="prod-desc" type="text" class="input" placeholder="Короткое описание">
+          </div>
+        </div>
+        <div id="form-error" class="field-error"></div>
+        <button type="submit" id="btn-add-product" class="btn">Добавить товар</button>
+      </form>
+    </section>
+
+    <section id="method-1" class="card">
+      <h2>1. String templates (шаблонная строка + innerHTML)</h2>
+      <div id="grid-string" class="products-grid"></div>
+    </section>
+
+    <section id="method-2" class="card">
+      <h2>2. Template elements (&lt;template&gt;)</h2>
+      <div id="grid-template" class="products-grid"></div>
+    </section>
+
+    <section id="method-3" class="card">
+      <h2>3. DocumentFragment</h2>
+      <div id="grid-fragment" class="products-grid"></div>
+    </section>
+
+    <section id="method-4" class="card">
+      <h2>4. Клонирование готового элемента (cloneNode)</h2>
+      <div id="grid-clone" class="products-grid"></div>
+    </section>
+  </main>
+
+  <template id="product-template">
+    <article class="product-card card-animate">
+      <div class="product-thumb"></div>
+      <div class="product-category"></div>
+      <h3 class="product-title"></h3>
+      <p class="product-desc"></p>
+      <div class="product-price"></div>
+    </article>
+  </template>
+
+  <div hidden>
+    <article id="prototype-card" class="product-card card-animate">
+      <div class="product-thumb"></div>
+      <div class="product-category"></div>
+      <h3 class="product-title"></h3>
+      <p class="product-desc"></p>
+      <div class="product-price"></div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №25</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
