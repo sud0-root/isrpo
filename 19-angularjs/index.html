@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" ng-app="bookCatalogApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог книг (AngularJS) — Практическая работа №19</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body ng-controller="CatalogController">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Каталог книг</div>
+      <nav class="site-nav">
+        <a href="#add-section">Добавить книгу</a>
+        <a href="#list-section">Список книг</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro-section">
+      <h1>Каталог книг</h1>
+    </section>
+
+    <section id="add-section" class="card">
+      <div class="section-head">
+        <h2>Добавление новой книги</h2>
+        <button type="button" class="btn btn-secondary" ng-click="toggleForm()">
+          {{ showForm ? 'Скрыть форму' : 'Показать форму' }}
+        </button>
+      </div>
+
+      <div ng-show="showForm" class="form-wrap">
+        <div class="form-grid">
+          <div class="field">
+            <label for="book-title">Название</label>
+            <input id="book-title" type="text" class="input" ng-model="newBook.title" placeholder="Например: Обломов">
+          </div>
+          <div class="field">
+            <label for="book-author">Автор</label>
+            <input id="book-author" type="text" class="input" ng-model="newBook.author" placeholder="Например: И. А. Гончаров">
+          </div>
+          <div class="field">
+            <label for="book-year">Год издания</label>
+            <input id="book-year" type="number" class="input" ng-model="newBook.year" placeholder="Например: 1859">
+          </div>
+        </div>
+        <p class="error-text" ng-show="errorMessage">{{ errorMessage }}</p>
+        <button type="button" class="btn" ng-click="addBook()">Добавить</button>
+      </div>
+    </section>
+
+    <section id="list-section" class="card">
+      <div class="section-head">
+        <h2>Список книг</h2>
+        <span class="counter-label">Всего книг: <strong id="books-count">{{ books.length }}</strong></span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Год</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="book in books">
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>
+              <label class="checkbox-label">
+                <input type="checkbox" ng-model="book.read">
+                <span>{{ book.read ? 'Прочитана' : 'В планах' }}</span>
+              </label>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №19</div>
+  </footer>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
