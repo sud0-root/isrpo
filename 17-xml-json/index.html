@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XML и JSON — Практическая работа №17</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">XML и JSON</div>
+      <nav class="site-nav">
+        <a href="#js-section">JSON (JS)</a>
+        <a href="#jq-section">JSON (jQuery)</a>
+        <a href="#xml-section">XML</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro-section">
+      <h1>XML и JSON</h1>
+      <div class="actions-bar">
+        <button type="button" id="btn-reload-data" class="btn">Обновить данные</button>
+      </div>
+    </section>
+
+    <section id="js-section" class="card">
+      <h2>1. Вывод JSON через JavaScript</h2>
+      <div id="js-json-output" class="data-grid">
+        <p class="muted-text">Загрузка...</p>
+      </div>
+    </section>
+
+    <section id="jq-section" class="card">
+      <h2>2. Вывод JSON через jQuery</h2>
+      <div id="jq-json-output" class="data-grid">
+        <p class="muted-text">Загрузка...</p>
+      </div>
+    </section>
+
+    <section id="xml-section" class="card">
+      <h2>3. Вывод XML-файла</h2>
+      <div id="xml-output" class="data-grid">
+        <p class="muted-text">Загрузка...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №17</div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

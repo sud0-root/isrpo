@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<records>
+  <book>
+    <author>Лермонтов М.Ю.</author>
+    <title>Герой нашего времени</title>
+    <publisher>Питер</publisher>
+    <city>Санкт-Петербург</city>
+    <year>2012</year>
+  </book>
+  <subscriber>
+    <fullName>Иванов И.И.</fullName>
+    <passport>6009 412344</passport>
+    <phone>2621314</phone>
+    <address>
+      <city>Ростов-на-Дону</city>
+      <street>улица Ульяновская</street>
+      <building>6</building>
+      <apartment>12</apartment>
+    </address>
+  </subscriber>
+</records>
