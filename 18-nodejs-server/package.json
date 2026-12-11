@@ -1,0 +1,9 @@
+{
+  "name": "nodejs-http-server-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №18 — развертывание веб-сервера на Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

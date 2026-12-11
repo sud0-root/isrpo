@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js сервер — Практическая работа №18</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #1e3a5f;
+      --accent-hover: #162c48;
+      --border: #e5e7eb;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .site-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 16px;
+    }
+
+    .site-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+    }
+
+    .main-content {
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    .status-note {
+      padding: 12px 16px;
+      border: 1px solid var(--success);
+      border-radius: 6px;
+      background-color: #f0fdf4;
+      color: var(--success);
+      font-size: 14px;
+      margin-top: 16px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    .btn-link:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .site-footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Веб-сервер Node.js</div>
+      <nav class="site-nav">
+        <a href="/">Главная</a>
+        <a href="/unknown-route">Проверка 404</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card">
+      <h1>Node.js сервер работает</h1>
+      <p>Эта HTML-страница отдана локальным веб-сервером, написанным на чистом Node.js с использованием встроенного модуля <code>http</code> без сторонних фреймворков.</p>
+      <p>Запросы к корню сайта (<code>/</code> и <code>/index.html</code>) читают файл с диска через модуль <code>fs</code> и отправляют ответ клиенту со статусом 200. Любой другой адрес возвращает код состояния 404.</p>
+      <div class="status-note">Соединение с сервером установлено, статический документ успешно загружен.</div>
+      <a href="/unknown-route" class="btn-link">Проверить ответ 404</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №18</div>
+  </footer>
+</body>
+</html>
