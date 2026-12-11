@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" ng-app="questApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Опрос (сервис AngularJS) — Практическая работа №20</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Сервис опросов</div>
+      <nav class="site-nav">
+        <a href="#poll-section">Опрос</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content" ng-controller="QuestionController">
+    <section id="poll-section" class="card">
+      <h1>Опрос</h1>
+
+      <div id="loading-state" class="loading-box" ng-show="!question">
+        Загрузка…
+      </div>
+
+      <div id="question-state" ng-show="question">
+        <h2 class="question-title">{{ question.text }}</h2>
+        <p class="question-meta">Автор вопроса: {{ question.author }} | Дата: {{ question.date }}</p>
+
+        <ul class="answers-list">
+          <li class="answer-item" ng-repeat="answer in question.answers">
+            <div class="answer-info">
+              <div class="answer-text">{{ answer.text }}</div>
+              <div class="answer-author">Предложил: {{ answer.author }}</div>
+            </div>
+            <div class="vote-controls">
+              <button type="button" class="btn btn-secondary vote-btn" ng-click="voteDown(answer)" aria-label="Голосовать против">−</button>
+              <span class="vote-rate">{{ answer.rate }}</span>
+              <button type="button" class="btn vote-btn" ng-click="voteUp(answer)" aria-label="Голосовать за">+</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №20</div>
+  </footer>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
