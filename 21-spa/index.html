@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Туристическое агентство «Меридиан» — Практическая работа №21</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="page-wrap">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#/" class="site-title">Меридиан</a>
+        <nav class="site-nav">
+          <a href="#/" :class="{ active: currentRoute === '/' }">Главная</a>
+          <a href="#/tours" :class="{ active: currentRoute === '/tours' }">Направления</a>
+          <a href="#/about" :class="{ active: currentRoute === '/about' }">О компании</a>
+          <a href="#/contacts" :class="{ active: currentRoute === '/contacts' }">Контакты</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section v-if="currentRoute === '/'" class="card">
+        <h1>Поездки по России</h1>
+        <p class="lead">Туры по Байкалу, Алтаю, Карелии, Камчатке и Золотому кольцу.</p>
+        <a href="#/tours" class="btn">Смотреть туры</a>
+      </section>
+
+      <section v-if="currentRoute === '/tours'" class="card">
+        <h1>Направления</h1>
+        <div class="tours-grid">
+          <article v-for="tour in tours" :key="tour.id" class="tour-card">
+            <div class="tour-badge">{{ tour.duration }}</div>
+            <h2>{{ tour.title }}</h2>
+            <p class="tour-desc">{{ tour.description }}</p>
+            <div class="tour-footer">
+              <span class="tour-price">{{ tour.price }}</span>
+              <a href="#/contacts" class="btn btn-secondary btn-small" @click="selectTour(tour.title)">Выбрать</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section v-if="currentRoute === '/about'" class="card">
+        <h1>О компании</h1>
+        <p>Турклуб «Меридиан» возит небольшие группы по России с 2016 года. Работаем по Байкалу, Алтаю, Карелии, Камчатке и Золотому кольцу.</p>
+      </section>
+
+      <section v-if="currentRoute === '/contacts'" class="card">
+        <h1>Контакты</h1>
+        <div class="contacts-layout">
+          <div class="contact-details">
+            <p><strong>Адрес:</strong> Санкт-Петербург, ул. Марата, д. 42</p>
+            <p><strong>Телефон:</strong> +7 (812) 409-32-18</p>
+            <p><strong>Почта:</strong> meridian-spb@mail.ru</p>
+          </div>
+
+          <form class="contact-form" @submit.prevent="submitContact">
+            <h2>Написать нам</h2>
+            <div class="field">
+              <label for="contact-name">Имя</label>
+              <input id="contact-name" type="text" class="input" v-model.trim="form.name" placeholder="Иван">
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" type="email" class="input" v-model.trim="form.email" placeholder="ivan@mail.ru">
+            </div>
+            <div class="field">
+              <label for="contact-message">Сообщение</label>
+              <textarea id="contact-message" class="input textarea" rows="3" v-model.trim="form.message" placeholder="Какой тур интересует или ваш вопрос"></textarea>
+            </div>
+            <p v-if="formError" class="error-text">{{ formError }}</p>
+            <p v-if="formSuccess" class="success-text">{{ formSuccess }}</p>
+            <button type="submit" class="btn">Отправить</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">Практическая работа №21</div>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
