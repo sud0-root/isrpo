@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Менеджер задач (Alpine.js) — Практическая работа №26</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Менеджер задач</div>
+      <nav class="site-nav">
+        <a href="#task-form-section">Новая задача</a>
+        <a href="#task-list-section">Список задач</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content" x-data="taskManager()" x-init="init()">
+    <section id="task-form-section" class="card">
+      <h1>Менеджер задач</h1>
+
+      <div class="add-row">
+        <div class="input-col">
+          <label for="new-task-input" class="field-label">Название задачи</label>
+          <input
+            id="new-task-input"
+            type="text"
+            class="input"
+            x-model="newTitle"
+            x-on:keydown.enter.prevent="addTask()"
+            placeholder="Минимум 3 символа"
+          >
+          <div id="task-form-error" class="field-error" x-show="formError" x-text="formError"></div>
+        </div>
+        <button type="button" id="btn-add-task" class="btn add-btn" x-on:click="addTask()">Добавить</button>
+      </div>
+    </section>
+
+    <section id="task-list-section" class="card">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button
+            type="button"
+            class="btn btn-small"
+            data-filter="all"
+            x-bind:class="statusFilter === 'all' ? '' : 'btn-secondary'"
+            x-on:click="statusFilter = 'all'"
+          >Все (<span x-text="tasks.length"></span>)</button>
+          <button
+            type="button"
+            class="btn btn-small"
+            data-filter="active"
+            x-bind:class="statusFilter === 'active' ? '' : 'btn-secondary'"
+            x-on:click="statusFilter = 'active'"
+          >Активные (<span x-text="activeCount"></span>)</button>
+          <button
+            type="button"
+            class="btn btn-small"
+            data-filter="completed"
+            x-bind:class="statusFilter === 'completed' ? '' : 'btn-secondary'"
+            x-on:click="statusFilter = 'completed'"
+          >Завершённые (<span x-text="completedCount"></span>)</button>
+        </div>
+
+        <div class="search-col">
+          <input
+            id="task-search-input"
+            type="search"
+            class="input"
+            x-model="searchQuery"
+            placeholder="Поиск по названию"
+          >
+        </div>
+      </div>
+
+      <ul class="task-list" x-show="visibleTasks.length > 0">
+        <template x-for="task in visibleTasks" :key="task.id">
+          <li class="task-item" x-bind:class="{ 'task-completed': task.completed }">
+            <div class="task-main" x-show="editingId !== task.id">
+              <label class="task-check">
+                <input
+                  type="checkbox"
+                  x-bind:checked="task.completed"
+                  x-on:change="toggleTask(task.id)"
+                >
+                <span class="task-title" x-text="task.title"></span>
+              </label>
+              <span class="task-date" x-text="formatDate(task.createdAt)"></span>
+            </div>
+
+            <div class="task-edit-box" x-show="editingId === task.id">
+              <input
+                type="text"
+                class="input"
+                x-model="editingTitle"
+                x-on:keydown.enter.prevent="saveEdit(task.id)"
+              >
+              <div class="field-error" x-show="editError" x-text="editError"></div>
+            </div>
+
+            <div class="task-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-small"
+                x-show="editingId !== task.id"
+                x-on:click="startEdit(task)"
+              >Редактировать</button>
+              <button
+                type="button"
+                class="btn btn-small"
+                x-show="editingId === task.id"
+                x-on:click="saveEdit(task.id)"
+              >Сохранить</button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-small"
+                x-show="editingId === task.id"
+                x-on:click="cancelEdit()"
+              >Отмена</button>
+              <button
+                type="button"
+                class="btn btn-danger btn-small"
+                x-on:click="deleteTask(task.id)"
+              >Удалить</button>
+            </div>
+          </li>
+        </template>
+      </ul>
+
+      <p class="muted-text" x-show="visibleTasks.length === 0">Задачи не найдены.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №26</div>
+  </footer>
+</body>
+</html>

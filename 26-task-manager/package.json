@@ -1,0 +1,13 @@
+{
+  "name": "task-manager-alpine-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №26 — Менеджер задач на Alpine.js с тестами",
+  "scripts": {
+    "test": "jest",
+    "test:e2e": "cypress run"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}
