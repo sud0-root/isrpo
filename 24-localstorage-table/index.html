@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учёт сотрудников (localStorage) — Практическая работа №24</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Учёт сотрудников</div>
+      <nav class="site-nav">
+        <a href="#form-section">Форма</a>
+        <a href="#table-section">Таблица</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="form-section" class="card">
+      <h1 id="form-heading">Добавление сотрудника</h1>
+
+      <form id="employee-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="emp-name">ФИО</label>
+            <input id="emp-name" type="text" class="input" placeholder="Иванов Иван Иванович">
+            <div id="err-name" class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="emp-age">Возраст</label>
+            <input id="emp-age" type="number" class="input" min="14" max="100" placeholder="От 14 до 100">
+            <div id="err-age" class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="emp-position">Должность</label>
+            <input id="emp-position" type="text" class="input" placeholder="Программист">
+            <div id="err-position" class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="emp-salary">Зарплата (руб.)</label>
+            <input id="emp-salary" type="number" class="input" min="0" step="100" placeholder="80000">
+            <div id="err-salary" class="field-error"></div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" id="btn-save" class="btn">Добавить запись</button>
+          <button type="button" id="btn-cancel-edit" class="btn btn-secondary" hidden>Отменить редактирование</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="table-section" class="card">
+      <div class="table-toolbar">
+        <h2>Список сотрудников</h2>
+        <div class="search-wrap">
+          <input id="search-input" type="search" class="input" placeholder="Поиск по ФИО">
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn" data-sort="fullName">ФИО <span class="sort-ind" id="sort-fullName"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="age">Возраст <span class="sort-ind" id="sort-age"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="position">Должность <span class="sort-ind" id="sort-position"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="salary">Зарплата <span class="sort-ind" id="sort-salary"></span></button></th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="employees-tbody"></tbody>
+        </table>
+      </div>
+
+      <p id="empty-state" class="muted-text" hidden>Записи не найдены.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №24</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
