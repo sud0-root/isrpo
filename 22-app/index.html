@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ипотечный калькулятор — Практическая работа №22</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Ипотечный калькулятор</div>
+      <nav class="site-nav">
+        <a href="#calculator-section">Расчёт</a>
+        <a href="#result-section">Результаты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="calculator-section" class="card">
+      <h1>Расчёт ипотеки</h1>
+
+      <form id="mortgage-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="loan-amount">Сумма кредита (руб.)</label>
+            <input id="loan-amount" type="number" class="input" min="1" step="any" placeholder="4500000" required>
+            <div id="error-amount" class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="down-payment">Первоначальный взнос (руб.)</label>
+            <input id="down-payment" type="number" class="input" min="0" step="any" placeholder="900000" required>
+            <div id="error-down" class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="interest-rate">Годовая ставка (%)</label>
+            <input id="interest-rate" type="number" class="input" min="0" step="any" placeholder="12.5" required>
+            <div id="error-rate" class="field-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="loan-years">Срок кредита (лет)</label>
+            <input id="loan-years" type="number" class="input" min="1" step="1" placeholder="15" required>
+            <div id="error-years" class="field-error"></div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" id="btn-calculate" class="btn">Рассчитать</button>
+          <button type="button" id="btn-reset" class="btn btn-secondary">Сбросить</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-section" class="card" hidden>
+      <h2>Результаты расчёта</h2>
+      <div class="results-grid">
+        <div class="result-item">
+          <div class="result-label">Тело кредита</div>
+          <div id="res-principal" class="result-value">0 руб.</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Ежемесячный платёж</div>
+          <div id="res-monthly" class="result-value accent-value">0 руб.</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Сумма процентов</div>
+          <div id="res-interest" class="result-value">0 руб.</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Общая сумма выплат</div>
+          <div id="res-total" class="result-value">0 руб.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №22</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
