@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог книг — Практическая работа №16</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Каталог книг</div>
+      <nav class="site-nav">
+        <a href="#dom-section">Управление</a>
+        <a href="#animation-section">Анимация</a>
+        <a href="#card-section">Карточка</a>
+        <a href="#slider-section">Слайдер</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro-section">
+      <h1>Каталог книг</h1>
+    </section>
+
+    <section id="dom-section" class="card">
+      <h2>Управление содержимым</h2>
+      <div id="content-panel" class="content-box">
+        <p id="book-summary">В каталоге 142 книги русской и зарубежной классики.</p>
+        <p id="book-meta" class="muted-text">Новые поступления добавляются по понедельникам.</p>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" id="btn-change-text" class="btn">Изменить текст</button>
+        <button type="button" id="btn-toggle-visibility" class="btn btn-secondary">Показать / скрыть</button>
+        <button type="button" id="btn-toggle-style" class="btn btn-secondary">Изменить оформление</button>
+      </div>
+
+      <div class="list-block">
+        <label for="note-input" class="field-label">Список для чтения</label>
+        <div class="input-group">
+          <input type="text" id="note-input" class="input" placeholder="Название и автор книги">
+          <button type="button" id="btn-add-item" class="btn">Добавить элемент</button>
+        </div>
+        <ul id="reading-list" class="reading-list">
+          <li>
+            <span>Герой нашего времени — М. Ю. Лермонтов</span>
+            <button type="button" class="btn btn-danger btn-small btn-remove-item">Удалить</button>
+          </li>
+          <li>
+            <span>Капитанская дочка — А. С. Пушкин</span>
+            <button type="button" class="btn btn-danger btn-small btn-remove-item">Удалить</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="animation-section" class="card">
+      <h2>Анимация элемента</h2>
+      <div class="stage-box">
+        <div id="book-emblem" class="book-emblem">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <rect x="12" y="10" width="56" height="60" rx="4" fill="#1e3a5f"></rect>
+            <rect x="18" y="10" width="6" height="60" fill="#162c48"></rect>
+            <rect x="30" y="22" width="28" height="6" rx="2" fill="#ffffff"></rect>
+            <rect x="30" y="34" width="22" height="4" rx="2" fill="#e5e7eb"></rect>
+            <rect x="30" y="44" width="26" height="4" rx="2" fill="#e5e7eb"></rect>
+          </svg>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" id="btn-move-right" class="btn">Вправо</button>
+        <button type="button" id="btn-move-left" class="btn btn-secondary">Влево</button>
+        <button type="button" id="btn-resize" class="btn btn-secondary">Увеличить</button>
+        <button type="button" id="btn-fade-out" class="btn btn-secondary">Скрыть</button>
+        <button type="button" id="btn-fade-in" class="btn btn-secondary">Показать</button>
+        <button type="button" id="btn-fade-toggle" class="btn btn-secondary">Переключить</button>
+      </div>
+    </section>
+
+    <section id="card-section" class="card">
+      <h2>Карточка книги</h2>
+      <article id="book-card" class="book-card">
+        <div class="book-cover">
+          <svg viewBox="0 0 120 160" width="120" height="160">
+            <rect x="4" y="4" width="112" height="152" rx="4" fill="#1e3a5f"></rect>
+            <rect x="14" y="4" width="6" height="152" fill="#162c48"></rect>
+            <rect x="28" y="28" width="76" height="2" fill="#ffffff"></rect>
+            <text x="66" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif">М. Булгаков</text>
+            <text x="66" y="88" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold" font-family="sans-serif">Мастер</text>
+            <text x="66" y="104" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold" font-family="sans-serif">и Маргарита</text>
+            <rect x="28" y="130" width="76" height="2" fill="#ffffff"></rect>
+          </svg>
+        </div>
+        <div class="book-info">
+          <h3>Мастер и Маргарита</h3>
+          <p class="book-author">М. А. Булгаков</p>
+          <p class="book-price">890 руб.</p>
+
+          <div class="controls-row">
+            <button type="button" id="btn-details" class="btn btn-secondary">Подробнее</button>
+            <button type="button" id="btn-favorite" class="btn">Добавить в избранное</button>
+            <span class="fav-counter-wrap">Нажатий: <strong id="fav-counter">0</strong></span>
+          </div>
+
+          <div id="book-details" class="book-details" hidden>
+            <p>Издательство «Азбука», СПб, 2023. Твёрдый переплёт, 480 страниц.</p>
+          </div>
+
+          <div id="fav-notice" class="notice" hidden>
+            Книга добавлена в избранное.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="slider-section" class="card">
+      <h2>Подборка книг</h2>
+      <div class="swiper books-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide slide-card">
+            <svg viewBox="0 0 100 130" width="100" height="130">
+              <rect x="2" y="2" width="96" height="126" rx="4" fill="#1e3a5f"></rect>
+              <rect x="12" y="2" width="5" height="126" fill="#162c48"></rect>
+              <text x="56" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif">Ф. Достоевский</text>
+              <text x="56" y="74" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">Преступление</text>
+              <text x="56" y="88" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">и наказание</text>
+            </svg>
+            <div class="slide-caption">
+              <h3>Преступление и наказание</h3>
+              <p>Ф. М. Достоевский, 740 руб.</p>
+            </div>
+          </div>
+
+          <div class="swiper-slide slide-card">
+            <svg viewBox="0 0 100 130" width="100" height="130">
+              <rect x="2" y="2" width="96" height="126" rx="4" fill="#162c48"></rect>
+              <rect x="12" y="2" width="5" height="126" fill="#111827"></rect>
+              <text x="56" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif">Л. Н. Толстой</text>
+              <text x="56" y="74" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="sans-serif">Война и мир</text>
+              <text x="56" y="90" text-anchor="middle" fill="#e5e7eb" font-size="9" font-family="sans-serif">Тома I–IV</text>
+            </svg>
+            <div class="slide-caption">
+              <h3>Война и мир</h3>
+              <p>Л. Н. Толстой, 1 450 руб.</p>
+            </div>
+          </div>
+
+          <div class="swiper-slide slide-card">
+            <svg viewBox="0 0 100 130" width="100" height="130">
+              <rect x="2" y="2" width="96" height="126" rx="4" fill="#15803d"></rect>
+              <rect x="12" y="2" width="5" height="126" fill="#111827"></rect>
+              <text x="56" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif">А. С. Пушкин</text>
+              <text x="56" y="74" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">Евгений</text>
+              <text x="56" y="88" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">Онегин</text>
+            </svg>
+            <div class="slide-caption">
+              <h3>Евгений Онегин</h3>
+              <p>А. С. Пушкин, 520 руб.</p>
+            </div>
+          </div>
+
+          <div class="swiper-slide slide-card">
+            <svg viewBox="0 0 100 130" width="100" height="130">
+              <rect x="2" y="2" width="96" height="126" rx="4" fill="#1e3a5f"></rect>
+              <rect x="12" y="2" width="5" height="126" fill="#162c48"></rect>
+              <text x="56" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif">И. С. Тургенев</text>
+              <text x="56" y="74" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="sans-serif">Отцы и дети</text>
+            </svg>
+            <div class="slide-caption">
+              <h3>Отцы и дети</h3>
+              <p>И. С. Тургенев, 490 руб.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №16</div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
