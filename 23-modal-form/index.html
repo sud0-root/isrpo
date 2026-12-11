@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модальные окна и формы — Практическая работа №23</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Личный кабинет</div>
+      <nav class="site-nav">
+        <a href="#registration-section">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="registration-section" class="card">
+      <h1>Регистрация</h1>
+
+      <div class="actions-row">
+        <button type="button" id="btn-open-modal" class="btn">Открыть форму</button>
+      </div>
+
+      <div id="submit-notification" class="notice" hidden></div>
+    </section>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal-dialog" role="dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Регистрация</h2>
+        <button type="button" id="btn-close-modal" class="btn btn-secondary btn-small">Закрыть</button>
+      </div>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="user-name">Имя</label>
+          <input id="user-name" name="name" type="text" class="input" placeholder="Иван">
+          <div id="error-name" class="field-error"></div>
+        </div>
+
+        <div class="field">
+          <label for="user-email">Email</label>
+          <input id="user-email" name="email" type="email" class="input" placeholder="ivan@mail.ru">
+          <div id="error-email" class="field-error"></div>
+        </div>
+
+        <div class="field">
+          <label for="user-password">Пароль</label>
+          <input id="user-password" name="password" type="password" class="input" placeholder="От 6 символов">
+          <div id="error-password" class="field-error"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" id="btn-submit-form" class="btn">Отправить</button>
+          <button type="button" id="btn-reset-form" class="btn btn-secondary">Сбросить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">Практическая работа №23</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
